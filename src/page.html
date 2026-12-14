@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="{{policy}}">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>To-Do Lis — Мои задачи</title>
+  <link rel="icon" href="{{favicon}}">
+  <script>
+    try {
+      if (localStorage.getItem("to-do-lis:theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
+  <style>
+/*fonts*/
+/*style*/
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg"><!--icons--></svg>
+  <div class="scenery" aria-hidden="true">
+    <img class="day" src="{{day}}" alt="">
+    <img class="night" src="{{night}}" alt="">
+  </div>
+  <header>
+    <div class="brand"><span><svg aria-hidden="true"><use href="#i-check-bold"/></svg></span>To-Do Lis</div>
+    <button type="button" id="theme" class="theme" role="switch" aria-label="Тёмная тема" aria-checked="false">
+      <span><svg aria-hidden="true"><use href="#i-sun"/></svg></span>
+      <span><svg aria-hidden="true"><use href="#i-moon"/></svg></span>
+    </button>
+  </header>
+  <main>
+    <div class="overview">
+      <div>
+        <h1>Мои задачи</h1>
+        <div class="date"><svg aria-hidden="true"><use href="#i-calendar-blank"/></svg><time></time></div>
+      </div>
+      <div class="progress">
+        <div class="stats"><span id="counter" class="counter"><span>Выполнено </span><bdi></bdi></span><strong id="percent"></strong></div>
+        <div id="bar" class="bar" role="progressbar" aria-label="Выполненные задачи" aria-valuemin="0" aria-valuemax="100"><div></div></div>
+      </div>
+    </div>
+    <form id="create" class="create" autocomplete="off" spellcheck="false" novalidate>
+      <div class="field">
+        <input id="task" type="text" aria-label="Новая задача" autocomplete="off" placeholder="Что нужно сделать?" maxlength="500" required>
+        <button class="icon star" type="button" aria-pressed="false" aria-label="Приоритетная задача" title="Сделать приоритетной"><svg aria-hidden="true"><use href="#i-star"/></svg></button>
+      </div>
+      <button type="submit" class="add" aria-label="Добавить задачу"><svg aria-hidden="true"><use href="#i-plus-bold"/></svg><span>Добавить</span></button>
+    </form>
+    <p class="error" id="invalid" role="alert" hidden>Введите название задачи</p>
+    <p class="error" id="storage-error" role="alert" hidden>Не удалось сохранить изменения. Проверьте, разрешено ли браузеру хранить данные.</p>
+    <p class="error" id="data-error" role="alert" hidden>Не удалось прочитать список. Исходные данные сохранены без изменений. Запись приостановлена.</p>
+    <ul aria-label="Задачи"></ul>
+    <section class="empty" hidden>
+      <svg aria-hidden="true"><use href="#i-list-checks"/></svg>
+      <h2>Пока задач нет</h2>
+      <p>Добавьте первую задачу в поле выше.</p>
+    </section>
+    <div class="sr" role="status" id="status"></div>
+    <noscript>Включите JavaScript, чтобы пользоваться списком задач.</noscript>
+  </main>
+  <template id="row">
+    <li>
+      <label>
+        <input type="checkbox">
+        <span class="check"><svg aria-hidden="true"><use href="#i-check-bold"/></svg></span>
+        <span class="title" dir="auto"></span>
+      </label>
+      <div class="actions">
+        <button type="button" class="icon star" aria-label="Приоритетная задача"><svg aria-hidden="true"><use href="#i-star"/></svg></button>
+        <button type="button" class="icon edit" aria-label="Редактировать задачу" title="Редактировать"><svg aria-hidden="true"><use href="#i-pencil-simple"/></svg></button>
+        <button type="button" class="icon delete" aria-label="Удалить задачу" title="Удалить"><svg aria-hidden="true"><use href="#i-trash"/></svg></button>
+      </div>
+    </li>
+  </template>
+  <template id="editor">
+    <form class="editor" autocomplete="off" spellcheck="false" novalidate>
+      <textarea rows="1" maxlength="500" required aria-label="Название задачи"></textarea>
+      <button type="submit" class="icon save" aria-label="Сохранить" title="Сохранить"><svg aria-hidden="true"><use href="#i-check-bold"/></svg></button>
+      <button type="button" class="icon cancel" aria-label="Отмена" title="Отмена"><svg aria-hidden="true"><use href="#i-x-bold"/></svg></button>
+      <p class="error" role="alert" hidden>Введите название задачи</p>
+    </form>
+  </template>
+  <script>
+/*app*/
+  </script>
+  <!--licenses-->
+</body>
+</html>
